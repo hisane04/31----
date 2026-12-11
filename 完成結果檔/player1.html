@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="player1.css">
+</head>
+
+<body>
+
+
+    <audio src="music/Lupin.mp3" id="myAudio"></audio>
+            
+        <div id="controlPanel">
+            <h1 class="playertitle">K-POP Radio</h1>
+            <div id="funButton">
+                <span onclick="playAudio()" id="btnPlay">4</span>
+                <span onclick="stopAudio()">&lt;</span>
+                <span onclick="">9</span>
+                <span onclick="changeTime(-5)">7</span>
+                <span onclick="changeTime(5)">8</span>
+                <span onclick="">:</span>
+                <span onclick="setMute()">V</span>
+                <span class="logoBox"><img src="logo.png" class="logo"></span>
+            </div>
+            <div id="volControl">
+                <input type="range" id="volRangeBar" max="100" oninput="setVolumeByRangeBar()">
+                <button onclick="setVolume(-1)">-</button>
+                <button onclick="setVolume(1)">+</button>
+                <input type="text" readonly id="volInfo" value="20">
+            </div>
+            <input type="range" id="progressBar" value="0" oninput="setMusicTime()">
+            <div id="infoPanel">
+                <span>00:00/00:00</span>
+                <br>
+                <span>請按播放鍵</span>
+            </div>
+            <select id="musicList" onchange="changeMusic()">
+                <option value="music/Lupin.mp3">KARA-Lupin</option>
+                <option value="music/LOVE ATTACK.mp3">RESCENE-LOVEATTACK</option>
+                <option value="music/Love Options.mp3">BESTie-Love Options</option>
+                <option value="music/Be Mine.mp3">INFINITE-Be Mine</option>
+                <option value="music/Number9.mp3">TARA-NumberNine</option>
+                <option value="music/Spring Day.mp3">BTS-Spring Day</option>
+                <option value="music/Time for the moon night.mp3"> GFRIEND-Time for the moon night</option>
+            </select>
+        </div>
+    <script src="player1.js"></script>
+</body>
+
+</html>
